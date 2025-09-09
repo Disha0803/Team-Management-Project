@@ -1,0 +1,49 @@
+<div class="join-card">
+  <div class="join-panel">
+    <h4 class="mb-3">Join a Game</h4>
+
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+    <div *ngIf="success" class="alert alert-success">{{ success }}</div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="join-row">
+        <label class="form-label">Name</label>
+        <input type="text" class="form-control" formControlName="name" />
+      </div>
+
+      <div class="join-row">
+        <label class="form-label">Age</label>
+        <input type="number" class="form-control" formControlName="age" />
+      </div>
+
+      <div class="join-row">
+        <label class="form-label">Category</label>
+        <input type="text" class="form-control" formControlName="category" />
+      </div>
+
+      <div class="join-row">
+        <label class="form-label">Bidding Price</label>
+        <input type="number" class="form-control" formControlName="biddingPrice" />
+      </div>
+
+      <div class="join-row">
+        <label class="form-label">Select Game</label>
+        <select class="form-select" formControlName="gameId">
+          <option value="" style="color: black;">-- Select Game --</option>
+          <option *ngFor="let g of games" [value]="g.gameId" style="color: black;">{{ g.name }}</option>
+        </select>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button type="submit" class="btn btn-join" [disabled]="loading">
+          {{ loading ? 'Sending...' : 'Send Request' }}
+        </button>
+
+        <div class="join-note">
+          <small *ngIf="!loading">We’ll notify you once your request is accepted.</small>
+          <small *ngIf="loading">Submitting...</small>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

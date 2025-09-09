@@ -1,0 +1,113 @@
+<div class="dashboard-shell">
+  <div class="dashboard-inner">
+    <div class="page-header">
+      <!-- <h2>Health Check</h2> -->
+      <p style="color: azure;">Quick daily screening & tailored recommendations</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="team-card">
+        <div class="team-header">
+          <div>
+            <p class="team-title">Daily Health Form</p>
+            <p class="team-meta">Fill the fields below to check today's status</p>
+          </div>
+          <div class="team-budget">SmartHeart</div>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="submit()" class="team-controls">
+          <div class="control">
+            <label class="form-label">Name</label>
+            <input class="form-control" formControlName="name" />
+          </div>
+
+          <div class="control">
+            <label class="form-label">Age</label>
+            <input type="number" class="form-control" formControlName="age" />
+          </div>
+
+          <div class="control">
+            <label class="form-label">Fatigue 0-5</label>
+            <input type="number" min="0" max="5" class="form-control" formControlName="fatigueLevel" />
+          </div>
+
+          <div class="control">
+            <label class="form-label">Height (cm)</label>
+            <input type="number" class="form-control" formControlName="heightCm" />
+          </div>
+
+          <div class="control">
+            <label class="form-label">Weight (kg)</label>
+            <input type="number" class="form-control" formControlName="weightKg" />
+          </div>
+
+          <div class="control">
+            <label class="form-label">Attendance (last 30 days)</label>
+            <input type="number" class="form-control" formControlName="attendanceLast30Days" />
+          </div>
+
+          <div class="control select-wrap">
+            <label class="form-label">Diet quality</label>
+            <select class="form-select" formControlName="dietQuality">
+              <option value="good">Good</option>
+              <option value="moderate">Moderate</option>
+              <option value="poor">Poor</option>
+            </select>
+            <div class="select-arrow">▾</div>
+          </div>
+
+          <div class="checkbox-row">
+            <div class="col-check">
+              <input class="form-check-input" type="checkbox" formControlName="reportsPaleness" id="paleness" />
+              <label class="form-check-label" for="paleness">Reports paleness</label>
+            </div>
+
+            <div class="col-check">
+              <input class="form-check-input" type="checkbox" formControlName="reportsDizziness" id="dizzy" />
+              <label class="form-check-label" for="dizzy">Reports dizziness</label>
+            </div>
+          </div>
+
+          <div class="control full-width">
+            <label class="form-label">Notes (optional)</label>
+            <textarea class="form-control" formControlName="notes" rows="2"></textarea>
+          </div>
+
+          <div class="control actions full-width">
+            <button type="submit" class="btn-gradient">Check Health</button>
+          </div>
+        </form>
+
+        <div *ngIf="error" class="alert alert-danger mt-2 glass-alert">{{ error }}</div>
+
+        <div *ngIf="result" class="result-card mt-3">
+          <div class="result-head">
+            <h6>Result: 
+              <span [ngClass]="{
+                'text-success': result.status=='Healthy',
+                'text-warning': result.status=='At Risk - needs follow-up',
+                'text-danger': result.status!='Healthy' && result.status!='At Risk - needs follow-up'
+              }">{{ result.status }}</span>
+              <small *ngIf="result.predictedLabel != null" class="ml-small"> — ML: {{ result.predictedLabel }} ({{ getConfidencePct() }})</small>
+            </h6>
+          </div>
+
+          <div class="result-body">
+            <p><strong>BMI:</strong> {{ result.bmi }} ({{ result.bmiCategory }})</p>
+            <p><strong>Risk score:</strong> {{ result.riskScore }}</p>
+
+            <h6>Recommended foods</h6>
+            <ul><li *ngFor="let f of result.foodRecommendations">{{ f }}</li></ul>
+
+            <h6>Meal tips</h6>
+            <ul><li *ngFor="let t of result.mealTips">{{ t }}</li></ul>
+
+            <h6>Suggested activity</h6>
+            <p><strong>{{ result.recommendedGameType }}</strong></p>
+            <ul><li *ngFor="let a of result.actionableRecommendations">{{ a }}</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,104 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\KIIT0001\\Desktop\\Micron Project\\TeamMgmtAPI\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{7D51187C-ED4C-43E9-8C5A-18C394DF8D8B}|TeamMgmtAPI\\TeamMgmtAPI.csproj|c:\\users\\kiit0001\\desktop\\micron project\\teammgmtapi\\teammgmtapi\\models\\teammgmtcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D51187C-ED4C-43E9-8C5A-18C394DF8D8B}|TeamMgmtAPI\\TeamMgmtAPI.csproj|solutionrelative:teammgmtapi\\models\\teammgmtcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D51187C-ED4C-43E9-8C5A-18C394DF8D8B}|TeamMgmtAPI\\TeamMgmtAPI.csproj|c:\\users\\kiit0001\\desktop\\micron project\\teammgmtapi\\teammgmtapi\\models\\game.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D51187C-ED4C-43E9-8C5A-18C394DF8D8B}|TeamMgmtAPI\\TeamMgmtAPI.csproj|solutionrelative:teammgmtapi\\models\\game.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D51187C-ED4C-43E9-8C5A-18C394DF8D8B}|TeamMgmtAPI\\TeamMgmtAPI.csproj|c:\\users\\kiit0001\\desktop\\micron project\\teammgmtapi\\teammgmtapi\\models\\dtos\\updatecoachdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D51187C-ED4C-43E9-8C5A-18C394DF8D8B}|TeamMgmtAPI\\TeamMgmtAPI.csproj|solutionrelative:teammgmtapi\\models\\dtos\\updatecoachdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D51187C-ED4C-43E9-8C5A-18C394DF8D8B}|TeamMgmtAPI\\TeamMgmtAPI.csproj|c:\\users\\kiit0001\\desktop\\micron project\\teammgmtapi\\teammgmtapi\\models\\applicationuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D51187C-ED4C-43E9-8C5A-18C394DF8D8B}|TeamMgmtAPI\\TeamMgmtAPI.csproj|solutionrelative:teammgmtapi\\models\\applicationuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D51187C-ED4C-43E9-8C5A-18C394DF8D8B}|TeamMgmtAPI\\TeamMgmtAPI.csproj|c:\\users\\kiit0001\\desktop\\micron project\\teammgmtapi\\teammgmtapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D51187C-ED4C-43E9-8C5A-18C394DF8D8B}|TeamMgmtAPI\\TeamMgmtAPI.csproj|solutionrelative:teammgmtapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "UpdateCoachDTO.cs",
+              "DocumentMoniker": "C:\\Users\\KIIT0001\\Desktop\\Micron Project\\TeamMgmtAPI\\TeamMgmtAPI\\Models\\DTOs\\UpdateCoachDTO.cs",
+              "RelativeDocumentMoniker": "TeamMgmtAPI\\Models\\DTOs\\UpdateCoachDTO.cs",
+              "ToolTip": "C:\\Users\\KIIT0001\\Desktop\\Micron Project\\TeamMgmtAPI\\TeamMgmtAPI\\Models\\DTOs\\UpdateCoachDTO.cs",
+              "RelativeToolTip": "TeamMgmtAPI\\Models\\DTOs\\UpdateCoachDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T17:45:42.816Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "TeamMgmtContext.cs",
+              "DocumentMoniker": "C:\\Users\\KIIT0001\\Desktop\\Micron Project\\TeamMgmtAPI\\TeamMgmtAPI\\Models\\TeamMgmtContext.cs",
+              "RelativeDocumentMoniker": "TeamMgmtAPI\\Models\\TeamMgmtContext.cs",
+              "ToolTip": "C:\\Users\\KIIT0001\\Desktop\\Micron Project\\TeamMgmtAPI\\TeamMgmtAPI\\Models\\TeamMgmtContext.cs",
+              "RelativeToolTip": "TeamMgmtAPI\\Models\\TeamMgmtContext.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAswCsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T17:39:41.788Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Game.cs",
+              "DocumentMoniker": "C:\\Users\\KIIT0001\\Desktop\\Micron Project\\TeamMgmtAPI\\TeamMgmtAPI\\Models\\Game.cs",
+              "RelativeDocumentMoniker": "TeamMgmtAPI\\Models\\Game.cs",
+              "ToolTip": "C:\\Users\\KIIT0001\\Desktop\\Micron Project\\TeamMgmtAPI\\TeamMgmtAPI\\Models\\Game.cs",
+              "RelativeToolTip": "TeamMgmtAPI\\Models\\Game.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T17:38:14.132Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\KIIT0001\\Desktop\\Micron Project\\TeamMgmtAPI\\TeamMgmtAPI\\Program.cs",
+              "RelativeDocumentMoniker": "TeamMgmtAPI\\Program.cs",
+              "ToolTip": "C:\\Users\\KIIT0001\\Desktop\\Micron Project\\TeamMgmtAPI\\TeamMgmtAPI\\Program.cs",
+              "RelativeToolTip": "TeamMgmtAPI\\Program.cs",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAAAIQAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T10:18:33.303Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ApplicationUser.cs",
+              "DocumentMoniker": "C:\\Users\\KIIT0001\\Desktop\\Micron Project\\TeamMgmtAPI\\TeamMgmtAPI\\Models\\ApplicationUser.cs",
+              "RelativeDocumentMoniker": "TeamMgmtAPI\\Models\\ApplicationUser.cs",
+              "ToolTip": "C:\\Users\\KIIT0001\\Desktop\\Micron Project\\TeamMgmtAPI\\TeamMgmtAPI\\Models\\ApplicationUser.cs",
+              "RelativeToolTip": "TeamMgmtAPI\\Models\\ApplicationUser.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T10:10:54.411Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

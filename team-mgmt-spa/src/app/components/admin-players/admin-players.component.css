@@ -1,0 +1,171 @@
+:host {
+  display: block;
+  font-family: 'Poppins', Inter, system-ui, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+/* Glass container inside the card */
+/* .filters-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 10px 14px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+} */
+.players-filters .form-select {
+  width: 220px !important;
+  min-width: 160px;
+  max-width: 300px;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  position: relative;
+}
+
+.filters-box .form-label {
+  font-size: 0.85rem;
+  color: rgba(235,245,255,0.9);
+  margin-bottom: 4px;
+}
+
+.filters-box .form-select {
+  min-width: 160px;
+  font-size: 0.9rem;
+}
+
+.glass-box {
+  background: rgba(255, 255, 255, 0.08); /* semi-transparent */
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 16px;
+  backdrop-filter: blur(10px); /* frosted effect */
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  margin-top: 70px;
+  width: 1000px;
+  align-self: center;
+}
+
+/* Card Styling */
+.card {
+  background: linear-gradient(135deg, #0f2547 0%, #1e3c72 45%, #117e75 100%);
+  border: none;
+  border-radius: 16px;
+  padding: 20px;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Headings */
+.card h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #f0f4ff;
+}
+
+/* Labels */
+.form-label {
+  font-weight: 500;
+  color: #d8e1f0;
+}
+
+/* Selects & Inputs */
+.form-select,
+.form-control {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.form-select:focus,
+.form-control:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #00c6ff;
+  box-shadow: 0 0 6px rgba(0, 198, 255, 0.6);
+  outline: none;
+  color: #fff;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 10px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff9966, #ff5e62);
+  border: none;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #ff5e62, #ff9966);
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, #fbc02d, #ff9800);
+  border: none;
+  color: #fff;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  border: none;
+  color: #fff;
+}
+
+/* Table */
+.table {
+  margin-top: 15px;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  color: #fff;
+}
+
+.table th {
+  background: rgba(255, 255, 255, 0.1);
+  color: #d6e2ff;
+  font-weight: 600;
+  padding: 12px;
+  border: none;
+}
+
+.table td {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  vertical-align: middle;
+  color: #d6e2ff;
+}
+
+/* Empty State */
+.text-muted {
+  color: #a0aec0 !important;
+}
+
+/* Modal */
+.modal-content {
+  background: linear-gradient(145deg, rgba(25, 50, 85, 0.95), rgba(10, 90, 130, 0.85));
+  border-radius: 18px;
+  color: #fff;
+  border: none;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+}
+
+.modal-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.modal-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Danger text */
+.text-danger {
+  color: #ff6b6b !important;
+}

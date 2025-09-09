@@ -1,0 +1,69 @@
+<nav class="navbar navbar-expand-lg dt-navbar" role="navigation" aria-label="Main navigation">
+  <div class="container nav-inner align-items-center">
+
+    <!-- Brand (left) -->
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/">
+      <!-- <span class="logo-mark" aria-hidden="true">★</span> -->
+      <span class="brand-text"><span class="brand-main">Dream</span><span class="brand-accent">Team</span></span>
+    </a>
+
+    <!-- Centered links (will collapse on small screens) -->
+    <div class="collapse navbar-collapse justify-content-center" id="mainNavbar">
+      <ul class="navbar-nav nav-center">
+        <li class="nav-item"><a class="nav-link" routerLink="/dashboard">Dashboard</a></li>
+
+        <!-- Player view -->
+        <li class="nav-item" *ngIf="auth.hasRole('PLAYER')">
+          <a class="nav-link" routerLink="/player/teams">My Teams</a>
+        </li>
+        <li class="nav-item" *ngIf="auth.hasRole('PLAYER')">
+          <a class="nav-link" routerLink="/health-check">Health Check</a>
+        </li>
+
+        <!-- Coach view -->
+        <li class="nav-item" *ngIf="auth.hasRole('COACH')">
+          <a class="nav-link" routerLink="/coach/teams">My Teams</a>
+        </li>
+        <li class="nav-item" *ngIf="auth.hasRole('COACH')">
+          <a class="nav-link" routerLink="/coach/schedule">Schedule</a>
+        </li>
+
+        <!-- Admin dropdown -->
+        <li class="nav-item dropdown" *ngIf="auth.hasRole('ADMIN')">
+          <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Admin
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+            <li><a class="dropdown-item" routerLink="/admin/games">Manage Games</a></li>
+            <li><a class="dropdown-item" routerLink="/admin/players">Manage Players</a></li>
+            <li><a class="dropdown-item" routerLink="/admin/requests">Join Requests</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" routerLink="/">Home</a></li>
+      </ul>
+    </div>
+
+    <!-- Right aligned CTAs and toggler (toggler visually at extreme right) -->
+    <div class="nav-actions d-flex align-items-center">
+      <ng-container *ngIf="(isAuth$ | async); else guest">
+        <a routerLink="/sign-up" class="me-3 text-decoration-none">
+          <button class="btn btn-join">Join Request</button>
+        </a>
+        <button class="btn btn-logout me-2" (click)="logout()">Logout</button>
+      </ng-container>
+
+      <ng-template #guest>
+        <a class="nav-link d-none d-lg-inline me-2" routerLink="/login">Login</a>
+        <a class="nav-link d-none d-lg-inline" routerLink="/register">Register</a>
+      </ng-template>
+
+      <!-- Mobile toggle (kept here so it shows at the far right) -->
+      <button class="navbar-toggler ms-3" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </div>
+</nav>

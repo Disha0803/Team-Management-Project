@@ -1,0 +1,19 @@
+<div class="card p-3">
+  <h4>Your Request / Player Status</h4>
+
+  <div *ngIf="error" class="text-danger">{{ error }}</div>
+
+  <div *ngIf="player">
+    <p><strong>{{player.name}}</strong> — Status: <span class="badge bg-info">{{player.status}}</span></p>
+    <p *ngIf="player.teamId">Team ID: {{player.teamId}}</p>
+    <p *ngIf="player.teamId || player.status === 'Approved'">If approved, you'll be assigned to the team by Admin.</p>
+  </div>
+
+  <div *ngIf="!player && !error">
+    <p>Loading…</p>
+  </div>
+
+  <!-- <div *ngIf="!player && error?.includes('sign up')">
+    <button class="btn btn-primary" (click)="goSignup()">Sign up now</button>
+  </div> -->
+</div>

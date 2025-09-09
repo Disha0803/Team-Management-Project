@@ -1,0 +1,110 @@
+/* Join form outer glass card */
+.join-card {
+  background: linear-gradient(135deg, #08122a 0%, #0f3a5a 45%, #0c7a71 100%);
+  color: #eaf2ff;
+  border-radius: 18px;
+  box-shadow:
+    0 18px 36px rgba(0,0,0,0.82),
+    0 0 60px rgba(0,200,150,0.10);
+  padding: 18px;
+  margin: 18px auto;
+  max-width: 1000px;
+}
+
+/* inner glass panel */
+.join-panel {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 18px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(237, 235, 235, 0.498);
+  width: 560px;
+  margin: auto;
+  margin-top: 80px;
+}
+
+/* header */
+.join-panel h4 {
+  margin: 0 0 12px;
+  color: #f3fbff;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+/* form labels and controls */
+.join-panel .form-label {
+  color: rgba(230,240,255,0.9);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.join-panel .form-control,
+.join-panel .form-select {
+  appearance: auto !important;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04);
+  color: #eaf2ff;
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: inset 0 -4px 8px rgba(0,0,0,0.06);
+}
+
+.join-panel .form-control:focus,
+.join-panel .form-select:focus {
+  outline: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  border-color: rgba(255,255,255,0.12);
+}
+
+/* grouped rows */
+.join-row { margin-bottom: 12px; }
+
+/* primary button accent (gold) */
+.btn-join {
+  background: linear-gradient(135deg,#ffd27d,#ff9a6c);
+  color:#08202a;
+  font-weight:700;
+  border-radius:10px;
+  padding:10px 14px;
+  border: none;
+  box-shadow: 0 8px 20px rgba(255,184,107,0.08);
+}
+
+.btn-join[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* alerts override to match look */
+.join-panel .alert {
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight:600;
+}
+
+.join-panel .alert-danger {
+  background: linear-gradient(90deg,#ffdddd,#ffd6d6);
+  color:#6b0a0a;
+  border: none;
+}
+
+.join-panel .alert-success {
+  background: linear-gradient(90deg,#e6fff1,#d8fff0);
+  color:#05402e;
+  border: none;
+}
+
+/* small helper text */
+.join-note {
+  font-size: 0.85rem;
+  color: rgba(220,230,245,0.85);
+  margin-top: 10px;
+}
+
+/* responsive */
+@media (max-width: 520px) {
+  .join-card { padding: 14px; margin: 10px; }
+  .join-panel { padding: 14px; }
+}

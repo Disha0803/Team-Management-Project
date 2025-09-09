@@ -1,0 +1,92 @@
+<main class="dashboard-page" role="main" aria-labelledby="dashboard-heading">
+  <div class="dashboard-inner container">
+
+    <!-- Top greeting card (unchanged style, with role badge) -->
+    <section class="greet-card card-glass p-4 d-flex justify-content-between align-items-start mb-4" style="margin-top: 70px;">
+      <div>
+        <h3 id="dashboard-heading">Dashboard</h3>
+        <p *ngIf="user">Welcome, <strong>{{ user.username }}</strong>!</p>
+        <p *ngIf="!user">Loading profile…</p>
+      </div>
+
+      <!-- Role badge - quick visual indicator -->
+      <div class="role-badges d-flex gap-2 align-items-center">
+        <div class="role-badge" *ngIf="isPlayer">PLAYER</div>
+        <div class="role-badge role-coach" *ngIf="isCoach">COACH</div>
+        <div class="role-badge role-admin" *ngIf="isAdmin">ADMIN</div>
+      </div>
+    </section>
+
+    <!-- KPI strip (basic placeholders — uses your existing styling) -->
+    <section class="kpi-strip d-flex gap-3 flex-wrap mb-4" style="justify-self: center;">
+      <div class="kpi card-glass p-3">
+        <div class="kpi-title">Active Teams</div>
+        <div class="kpi-value">{{ kpi.activeTeams }}</div>
+      </div>
+      <div class="kpi card-glass p-3">
+        <div class="kpi-title">Pending Requests</div>
+        <div class="kpi-value">{{ kpi.pendingRequests }}</div>
+      </div>
+      <div class="kpi card-glass p-3">
+        <div class="kpi-title">Upcoming Matches</div>
+        <div class="kpi-value">{{ kpi.upcomingMatches }}</div>
+      </div>
+      <div class="kpi card-glass p-3">
+        <div class="kpi-title">Health Checks Today</div>
+        <div class="kpi-value">{{ kpi.healthChecksToday }}</div>
+      </div>
+    </section>
+
+    <!-- Cards grid -->
+    <section class="cards-grid mb-5">
+      <div class="row g-3">
+        <ng-container *ngFor="let c of cards">
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+            <article
+              class="feature-card card-glass p-3 h-100 d-flex flex-column justify-content-between"
+              [class.disabled]="!c.enabled"
+              (click)="c.enabled && onCardClick(c)"
+              role="button"
+              [attr.aria-disabled]="!c.enabled"
+              [title]="c.enabled ? c.title : 'Unavailable for your role'">
+              <div>
+                <div class="card-head d-flex align-items-start gap-3">
+                  <i class="bi {{ c.icon }} fs-2" aria-hidden="true"></i>
+                  <div>
+                    <h5 class="card-title mb-1">{{ c.title }}</h5>
+                    <p class="card-sub text-muted mb-0">{{ c.subtitle }}</p>
+                  </div>
+                </div>
+
+                <p class="card-desc mt-3 mb-0">{{ c.description }}</p>
+              </div>
+
+              <div class="card-footer d-flex justify-content-between align-items-center mt-3">
+                <small class="text-muted">{{ c.meta }}</small>
+                <button class="btn btn-sm "
+                        (click)="c.enabled && onCardClick(c); $event.stopPropagation()">
+                  Open
+                </button>
+              </div>
+            </article>
+          </div>
+        </ng-container>
+      </div>
+    </section>
+
+    <!-- Quick actions (rendered from config based on roles) -->
+    <!-- <section class="quick-actions mb-5" *ngIf="quickActions && quickActions.length">
+  <h6 class="mb-3">Quick actions</h6>
+  <div class="d-flex flex-wrap gap-2">
+    <button
+      *ngFor="let action of quickActions"
+      class="btn btn-sm btn-cta"
+      (click)="navigate(action.route)">
+      {{ action.label }}
+    </button>
+  </div>
+</section> -->
+
+
+  </div>
+</main>

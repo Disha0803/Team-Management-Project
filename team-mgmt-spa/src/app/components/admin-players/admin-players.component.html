@@ -1,0 +1,90 @@
+<div class="card p-3">
+  <!-- <h4>Players Management</h4> -->
+
+  <!-- Glass Box Wrapper -->
+  <div class="glass-box p-3">
+
+    <div *ngIf="error" class="text-danger">{{ error }}</div>
+
+    <!-- Filters -->
+    <div class="d-flex mb-3 align-items-center justify-content-between">
+  <h5 class="mb-0">Filters</h5>
+
+  <div class="filters-box d-flex gap-3 align-items-end">
+    <!-- Team Filter -->
+    <div>
+      <label class="form-label">Team</label>
+      <select class="form-select" [(ngModel)]="selectedTeamId">
+        <option [ngValue]="null">-- All Teams --</option>
+        <option *ngFor="let t of teams" [ngValue]="t.id" style="color: black;">{{ t.name }}</option>
+      </select>
+    </div>
+
+    <!-- Game Filter -->
+    <div>
+      <label class="form-label">Game</label>
+      <select class="form-select" [(ngModel)]="selectedGameId">
+        <option [ngValue]="null">-- All Games --</option>
+        <option *ngFor="let g of games" [ngValue]="g.gameId" style="color: black;">{{ g.name }}</option>
+      </select>
+    </div>
+
+    <!-- Apply Button -->
+    <div>
+      <button class="btn btn-primary" (click)="applyFilters()">Apply</button>
+    </div>
+  </div>
+
+
+
+      <!-- Game Filter -->
+      <!-- <div>
+        <label class="form-label">Game</label>
+        <select class="form-select" [(ngModel)]="selectedGameId">
+          <option [ngValue]="null">-- All Games --</option>
+          <option *ngFor="let g of games" [ngValue]="g.gameId">{{ g.name }}</option>
+        </select>
+      </div> -->
+
+      <!-- Apply Button -->
+      <!-- <div>
+        <button class="btn btn-primary" (click)="applyFilters()">Apply</button>
+      </div> -->
+    </div>
+
+    <!-- Players Table -->
+    <table class="table table-sm mt-2" *ngIf="playersList.length > 0; else noPlayers">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Category</th>
+          <th>Bidding Price</th>
+          <th>Team</th>
+          <th>Game</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of playersList">
+          <td data-label="#">{{ getDisplayId(p) }}</td>
+          <td data-label="Name">{{ p.name }}</td>
+          <td data-label="Age">{{ p.age }}</td>
+          <td data-label="Category">{{ p.category }}</td>
+          <td data-label="Bidding Price">{{ p.biddingPrice }}</td>
+          <td data-label="Team">{{ getTeamName(p.teamId) }}</td>
+          <td data-label="Game">{{ getGameName(p.gameId) }}</td>
+          <td data-label="Actions">
+            <button class="btn btn-sm btn-warning me-1" (click)="editPlayer(p)">Edit</button>
+            <button class="btn btn-sm btn-danger" (click)="deletePlayer(p.playerId ?? p.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #noPlayers>
+      <p class="text-muted">No players available.</p>
+    </ng-template>
+  </div>
+</div>

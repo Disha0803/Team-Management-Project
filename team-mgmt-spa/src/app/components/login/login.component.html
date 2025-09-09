@@ -1,0 +1,53 @@
+<!-- Full-screen centered login (keeps your form bindings exactly) -->
+<main class="login-page" role="main" aria-labelledby="login-heading">
+  <div class="login-container">
+
+    <!-- Left decorative column (optional, appears on large screens) -->
+    <aside class="login-side" aria-hidden="true">
+      <div class="side-content">
+        <h2>Welcome to <span class="brand-accent">DreamTeam</span></h2>
+        <p>Play. Learn. Rise together — join community sports that build confidence and teamwork.</p>
+      </div>
+    </aside>
+
+    <!-- Glass card with the existing form (functionality preserved) -->
+    <section class="login-card card-glass shadow-sm p-4 mx-auto" style="max-width: 420px;">
+      <div class="brand-row mb-3">
+        <!-- <span class="logo-mark">★</span> -->
+        <div class="brand-text">
+          <div class="brand-main">Dream<span class="brand-accent">Team</span></div>
+        </div>
+      </div>
+
+      <h3 id="login-heading" class="mb-3" style="color: aliceblue;">Login</h3>
+
+      <form (ngSubmit)="submit()" [formGroup]="form" novalidate>
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input class="form-control" formControlName="username" autocomplete="username" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" formControlName="password" autocomplete="current-password" />
+        </div>
+
+        <button class="btn btn-cta w-100 mb-2" [disabled]="loading || form.invalid" type="submit">
+          {{ loading ? 'Signing in…' : 'Login' }}
+        </button>
+      </form>
+
+      <div class="text-danger mt-2" *ngIf="error">{{ error }}</div>
+
+      <div class="aux mt-3 d-flex justify-content-center">
+        <p class="mb-0 small">New user? <a routerLink="/register" >Register</a></p>
+        <!-- <a routerLink="/forgot-password" class="small">Forgot?</a> -->
+      </div>
+
+      <!-- subtle footer -->
+      <div class="login-footer mt-3 text-center small text-muted">
+        By logging in you agree to our <a routerLink="/terms">Terms</a>
+      </div>
+    </section>
+  </div>
+</main>

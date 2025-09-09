@@ -1,0 +1,191 @@
+/* Single outer glass card (main) */
+.teams-card {
+  background: linear-gradient(135deg, #08122a 0%, #0f3a5a 45%, #0c7a71 100%);
+  color: #eaf2ff;
+  border-radius: 20px;
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.82),
+    0 0 60px rgba(0, 200, 150, 0.14);
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+/* The single glass panel inside teams-card */
+.teams-panel {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 18px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 18px;
+  align-items: start;
+  margin-top: 70px;
+}
+
+/* collapses to single column on small screens */
+@media (max-width: 820px) {
+  .teams-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Header area (player name + status) */
+.player-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom: 6px;
+}
+
+.player-name {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+}
+
+.player-status {
+  font-size: 0.95rem;
+  color: rgba(230,240,255,0.95);
+  margin: 0;
+}
+
+/* Right column compact info card */
+.info-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: inset 0 -6px 12px rgba(0,0,0,0.06);
+}
+
+/* info rows inside right column */
+.info-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:8px 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.03);
+}
+
+.info-row:last-child { border-bottom: none; }
+
+.info-label {
+  font-size: 0.85rem;
+  color: rgba(220,230,245,0.85);
+}
+
+.info-value {
+  font-weight:700;
+  color: #fff;
+  font-size: 0.95rem;
+  text-align: right;
+}
+
+/* pill for mode or small metadata */
+.pill {
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:0.82rem;
+  font-weight:700;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.03);
+  color: #f3fbff;
+}
+
+/* accent color (gold) */
+.pill--accent { color:#ffb86b; border-color: rgba(255,184,107,0.12); }
+
+/* schedule text styling */
+.team-schedule {
+  font-size: 0.9rem;
+  color: rgba(220,230,245,0.88);
+  font-style: italic;
+  margin-top:6px;
+}
+
+/* members list */
+.team-members {
+  margin-top: 12px;
+}
+
+.team-members h5 {
+  margin: 0 0 8px 0;
+  color: #f3fbff;
+  font-size: 0.95rem;
+}
+
+.team-members ul {
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+
+.team-members li {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:8px 10px;
+  border-radius: 8px;
+  transition: background .12s;
+  color: rgba(240,250,255,0.95);
+}
+
+.team-members li + li {
+  margin-top:8px;
+}
+
+.team-members li:hover {
+  background: rgba(255,255,255,0.02);
+}
+
+/* small avatar circle (initials) */
+.avatar {
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  font-size:0.85rem;
+  color:#04212b;
+  background: linear-gradient(180deg,#e6f9f0,#bfeee2);
+  flex-shrink:0;
+}
+
+/* You badge */
+.you-badge {
+  font-size:0.72rem;
+  padding:4px 8px;
+  border-radius:999px;
+  background: rgba(255,255,255,0.06);
+  color: #dff6ff;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* muted fallback */
+.muted { color: rgba(240,248,255,0.55); }
+
+/* loading / error simplified styling */
+.loading-card, .error-card {
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.alert-danger {
+  background: linear-gradient(90deg,#ffdddd,#ffd6d6);
+  color:#6b0a0a;
+  border-radius:8px;
+  padding:8px 12px;
+  border:none;
+  margin-bottom:8px;
+}

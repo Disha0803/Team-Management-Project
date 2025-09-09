@@ -1,0 +1,182 @@
+/* ===== Dashboard Page Styling ===== */
+.dashboard-page {
+  background: linear-gradient(135deg, #08122a 0%, #0f3a5a 45%, #0c7a71 100%);
+  min-height: 100vh;
+  padding: 2rem 0;
+  color: #eaf2ff;
+  font-family: "Inter", sans-serif;
+}
+
+/* Inner container */
+.dashboard-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ===== Glass Cards ===== */
+.card-glass {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 1.25rem;
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.4),
+    0 8px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  
+}
+
+.card-glass:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.55),
+    0 8px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== Role Badges ===== */
+.role-badge {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #eaf2ff;
+}
+
+.role-coach {
+  background: rgba(0, 245, 255, 0.25);
+  color: #00f5ff;
+}
+
+.role-admin {
+  background: rgba(255, 120, 120, 0.25);
+  color: #ff8080;
+}
+
+/* ===== Grid Layout ===== */
+.grid-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+/* Small card */
+.small-card {
+  text-align: left;
+  min-height: 140px;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  background: linear-gradient(90deg, #ffb86b, #ff7a59);
+}
+
+.btn-cta {
+  background: linear-gradient(90deg, #ffb86b, #ff7a59);
+  color: #08203a;
+  box-shadow: 0 4px 10px rgba(89, 128, 255, 0.5);
+}
+
+.btn-cta:hover {
+  background: linear-gradient(90deg, #ff9a5c, #ff6347);
+}
+
+.btn-outline {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #eaf2ff;
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== Sidebar ===== */
+.sidebar-card h6 {
+  margin-bottom: 0.6rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #a6d9ff;
+}
+
+.quick-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.quick-links li {
+  margin: 0.4rem 0;
+}
+
+.quick-links a {
+  color: #eaf2ff;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.quick-links a:hover {
+  text-decoration: underline;
+}
+
+/* Muted text */
+.muted {
+  color: rgba(234, 242, 255, 0.7);
+}
+/* ===== Additive: Disable visual + interaction for role-unavailable cards ===== */
+/* Put this at the end of your existing CSS (or in an appended file) */
+
+/* Visual mute + prevent interaction */
+.feature-card.disabled {
+  opacity: 0.55;                     /* make it visually muted */
+  filter: grayscale(60%) contrast(0.95);
+  transform: none !important;        /* prevent hover lift if any */
+  pointer-events: none;              /* disable clicks, hover, focus */
+  cursor: not-allowed;
+  transition: opacity 180ms ease, filter 180ms ease;
+}
+
+/* Make inner controls look disabled (but pointer-events already disabled on parent) */
+.feature-card.disabled .btn,
+.feature-card.disabled button,
+.feature-card.disabled a {
+  pointer-events: none;
+  opacity: 0.9;
+  cursor: not-allowed;
+}
+
+/* Keep accessible label for screen-readers (visual-only change) */
+.feature-card.disabled[aria-disabled="true"] {
+  outline: none;
+}
+
+/* Slightly dim icon color inside a disabled card to match muted look */
+.feature-card.disabled .card-head i,
+.feature-card.disabled .dt-ext-icon,
+.feature-card.disabled .card-head .bi {
+  color: rgba(255,255,255,0.55);
+  filter: grayscale(80%);
+}
+
+/* Optional: if you use focus styles elsewhere, ensure disabled card cannot be focused */
+.feature-card.disabled:focus,
+.feature-card.disabled *:focus {
+  outline: none;
+  box-shadow: none;
+}

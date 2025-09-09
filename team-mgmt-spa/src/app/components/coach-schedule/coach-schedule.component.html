@@ -1,0 +1,21 @@
+<div class="teams-card p-3">
+  <!-- <h4 class="card-title">Your Teams</h4> -->
+  <div *ngIf="error" class="alert-danger mb-2">{{ error }}</div>
+
+  <!-- Outer single glass -->
+  <div class="teams-outer-glass p-3">
+    <div *ngFor="let t of teams" class="team-glass">
+      <div class="team-head">
+        <div class="team-name">
+          <strong>{{ t.name }}</strong>
+          <small class="team-budget">Budget: {{ t.maximumBudget }}</small>
+        </div>
+        <div class="team-mode">Mode: <strong>{{ t.mode }}</strong></div>
+      </div>
+
+      <div *ngIf="t.scheduledAt" class="team-schedule">
+        Scheduled: {{ t.scheduledAt | date:'short' }}
+      </div>
+    </div>
+  </div>
+</div>

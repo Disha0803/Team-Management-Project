@@ -1,0 +1,101 @@
+<div class="players-card p-3 requests-card">
+  <!-- <h4 class="card-title">Pending Player Requests</h4> -->
+
+  <div class="glass-box p-3">
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+    <div class="table-wrap">
+      <table class="requests-table">
+        <thead>
+          <tr>
+            <th>Req#</th>
+            <th>Player</th>
+            <th>Game</th>
+            <th class="col-pick">Pick Team</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of requests" class="request-row">
+            <td data-label="Req#">{{ r.requestId }}</td>
+            <td data-label="Player">{{ r.player?.name || ('Player#' + r.playerId) }}</td>
+            <td data-label="Game">{{ gameName(r) }}</td>
+
+            <!-- inline select wrapped to control the arrow & width -->
+            <td data-label="Pick Team" class="col-pick">
+              <div class="select-inline">
+                <select #inlineSel class="form-select form-select-sm">
+                  <option value="">-- pick team --</option>
+                  <option *ngFor="let t of teamsForRequest(r)" [value]="t.id">
+                    {{ t.name }} (Budget: {{ t.maximumBudget }})
+                  </option>
+                </select>
+                <span class="select-arrow">▾</span>
+              </div>
+            </td>
+
+            <td data-label="Actions" class="text-end actions-col">
+              <button class="btn btn-sm btn-success me-1" (click)="quickApprove(r, inlineSel.value)">
+                Quick Approve
+              </button>
+
+              <button class="btn btn-sm btn-primary me-1" (click)="openApproveModal(r)">
+                Assign & Approve
+              </button>
+
+              <button class="btn btn-sm btn-outline-danger" (click)="doReject(r.requestId)">
+                Reject
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="requests.length === 0">
+            <td colspan="5" class="text-center">No pending requests</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Approve Modal (styled by your modal CSS) -->
+<div class="modal fade" id="approveRequestModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-glass">
+      <div class="modal-header">
+        <h5 class="modal-title">Approve Join Request</h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="closeApproveModal()"></button>
+      </div>
+
+      <div class="modal-body">
+        <div *ngIf="currentRequest">
+          <p><strong>Request:</strong> #{{ currentRequest?.requestId }}</p>
+          <p><strong>Player:</strong> {{ currentRequest?.player?.name || ('Player#' + currentRequest?.playerId) }}</p>
+          <p><strong>Game:</strong> {{ gameName(currentRequest) }}</p>
+
+          <div class="mb-3">
+            <label class="form-label">Assign Team</label>
+            <div class="select-inline">
+              <select class="form-select" [(ngModel)]="selectedTeamId">
+                <option [ngValue]="null">-- Select team --</option>
+                <option *ngFor="let t of teamsForRequest(currentRequest)" [ngValue]="t.id">
+                  {{ t.name }} (Budget: {{ t.maximumBudget }})
+                </option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+          </div>
+
+          <div *ngIf="error" class="text-danger small">{{ error }}</div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline" type="button" (click)="closeApproveModal()">Cancel</button>
+        <button class="btn btn-gradient" type="button" [disabled]="!selectedTeamId" (click)="confirmApprove()">
+          Approve & Assign
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

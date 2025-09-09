@@ -1,0 +1,8 @@
+<div class="card p-4">
+  <h3>Teams</h3>
+  <p *ngIf="loading">Loading…</p>
+  <div *ngIf="error" class="text-danger">{{ error }}</div>
+  <ul class="list-group mt-3">
+    <li class="list-group-item" *ngFor="let t of teams">{{t.name}} — Budget: {{t.maximumBudget}}</li>
+  </ul>
+</div>

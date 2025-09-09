@@ -1,0 +1,51 @@
+<!-- add font once in index.html or component -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<div class="dashboard-shell">
+  <div class="dashboard-inner">
+    <!-- optional header / breadcrumb -->
+    <div class="page-header">
+      <!-- <h2>My Teams</h2> -->
+    </div>
+
+    <!-- grid of cards -->
+    <section class="cards-grid">
+      <article *ngFor="let t of teams" class="team-card">
+        <div class="team-header">
+          <h4 class="team-title">{{ t.name }}</h4>
+          <span class="team-budget">Budget: {{ t.maximumBudget }}</span>
+        </div>
+
+        <p class="team-meta">
+          Mode: <strong>{{ t.mode }}</strong> •
+          {{ t.scheduledAt ? (t.scheduledAt | date:'short') : 'No schedule' }}
+        </p>
+
+        <div class="team-controls">
+          <div class="control">
+            <label class="form-label">Mode</label>
+            <div class="select-wrap">
+              <select #m class="form-select" >
+                <option style="color: black;">Rest</option>
+                <option style="color: black;">Practice</option>
+                <option style="color: black;">Match</option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+          </div>
+
+          <div class="control">
+            <label class="form-label">When</label>
+            <input #d type="datetime-local" class="form-control" />
+          </div>
+
+          <div class="control action">
+            <button class="btn btn-gradient" (click)="setMode(t, m.value, d.value || null)">
+              Save
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+<section class="programs-shell">
+  <h2>Explore Programs</h2>
+
+  <div class="games-grid">
+    <div class="game-card" *ngFor="let g of games; let i = index" (click)="openGame(g)">
+      <div class="thumb">
+        <img [src]="thumbFor(g, i)" [alt]="g.name || 'program image'" loading="lazy" (error)="onImgError($event)">
+      </div>
+      <div class="meta">
+        <div class="title">{{ g.name }}</div>
+        <div class="info">Coach: {{ g.coachId || '—' }} · {{ g.teams?.length || 0 }} teams</div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,6 @@
+@TeamMgmtAPI_HostAddress = http://localhost:5150
+
+GET {{TeamMgmtAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

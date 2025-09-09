@@ -1,0 +1,185 @@
+:root {
+  --navbar-height: 56px;
+   /* make this match your .hero-inner max width */
+  --nav-accent: #12b7a8;
+  --nav-text: #06343a;
+}
+
+/* center & match hero width */
+.dt-navbar {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1000px; /* aligns with hero box */
+  height: var(--navbar-height);
+  z-index: 99999;
+  border-radius: 12px;
+  margin: 0 auto;
+  margin-top: 20px;
+  pointer-events: auto;
+  padding: 20px;
+  transition: transform .16s ease, box-shadow .16s ease, top .16s ease;
+  isolation: isolate;
+}
+
+/* glassy inner */
+.nav-inner {
+  height: 100%;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.726), rgba(250,250,250,0.86));
+  border: 1px solid rgba(255, 255, 255, 0.228);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  box-shadow: 0 8px 30px rgba(7,18,25,0.06);
+  border-radius: 10px;
+}
+
+/* Brand */
+.logo-mark { width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#ffd27d,#ff9a6c);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;box-shadow:0 4px 12px rgba(255,150,100,0.12); }
+.brand-text{ font-weight:700; font-size:0.98rem; color: var(--nav-text); }
+.brand-accent{ color: var(--nav-accent); margin-left:4px; }
+
+/* center links: no white box */
+.nav-center { display:flex; gap: 14px; align-items:center; }
+.nav-center .nav-link {
+  color: rgba(6,52,55,0.92);
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: transparent; /* ensure no white background */
+}
+.nav-center .nav-link:hover, .nav-center .nav-link:focus {
+  background: rgba(6,52,55,0.06);
+  transform: translateY(-2px);
+}
+
+/* ensure collapsed panel is transparent (no white box) */
+.collapse.navbar-collapse {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0;
+}
+
+/* dropdown menu - keep it white for readability but not the whole center area */
+.dropdown-menu {
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(6,52,55,0.06);
+  box-shadow: 0 10px 30px rgba(6,52,55,0.06);
+}
+
+/* right actions at extreme right */
+.nav-actions {
+  margin-left: auto; /* push to right */
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* buttons */
+.btn-join {
+  background: linear-gradient(90deg, var(--nav-accent), #06a38f);
+  color: rgb(2, 86, 78);
+  border: none;
+  padding: 6px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(4, 82, 70, 0.429);
+}
+.btn-logout {
+  background: transparent;
+  border: 1px solid rgba(6,52,55,0.08);
+  color: var(--nav-text);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+/* toggler right extreme look */
+.navbar-toggler {
+  border: none;
+  background: rgba(6,52,55,0.04);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-left: 6px;
+}
+
+/* responsive: hide centered links on small screens (they appear inside collapse) */
+/* ===== Desktop: center links horizontally (unchanged) ===== */
+.nav-center {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+/* ===== Collapsed / Mobile adjustments ===== */
+/* When the collapse is used on small screens, show nav-center stacked inside it */
+@media (max-width: 991px) {
+
+  /* Make sure the collapse area is transparent and doesn't show a white block */
+  .collapse.navbar-collapse {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 8px 6px;              /* small padding inside the collapsed panel */
+  }
+
+  /* Show nav-center inside the collapse as a vertical list */
+  .collapse.navbar-collapse .nav-center {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  /* Make each link full-width and touch-friendly */
+  .collapse.navbar-collapse .nav-center .nav-link {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    color: var(--nav-text);
+    background: transparent;
+    border-radius: 8px;
+  }
+  .collapse.navbar-collapse .nav-center .nav-link:hover,
+  .collapse.navbar-collapse .nav-center .nav-link:focus {
+    background: rgba(6,52,55,0.06);
+    transform: none; /* avoid translate on mobile for stable layout */
+  }
+
+  /* Ensure dropdown items inside the collapsed panel have good spacing */
+  .collapse.navbar-collapse .dropdown-menu {
+    position: static;       /* let dropdown flow inside collapse vertically */
+    transform: none;
+    display: block;
+    margin: 6px 0 0 0;
+    padding: 6px;
+    box-shadow: 0 10px 30px rgba(6,52,55,0.06);
+  }
+  .collapse.navbar-collapse .dropdown-item {
+    padding: 8px 12px;
+    border-radius: 6px;
+  }
+
+  /* Keep right-side CTAs visible — but hide desktop-only inline links */
+  .nav-actions .nav-link.d-none.d-lg-inline { display: none !important; }
+
+  /* Keep the toggler at the far right visually */
+  .nav-actions { margin-left: auto; }
+
+  /* Make navbar width responsive on mobile */
+  .dt-navbar { width: calc(100% - 32px); left: 50%; transform: translateX(-50%); top: 12px; }
+}
+

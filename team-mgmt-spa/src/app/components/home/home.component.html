@@ -1,0 +1,135 @@
+<!-- HERO (Glass Floating Box) -->
+<main class="dt-hero" role="main" aria-labelledby="hero-title">
+  <div class="hero-inner">
+    <!-- Left Content -->
+    <div class="hero-left">
+      <div class="eyebrow">Community · Sport · Growth</div>
+
+      <h1 id="hero-title" class="hero-title">
+        Play. Learn. <span class="accent">Rise together.</span>
+      </h1>
+
+      <p class="hero-sub">
+        DreamTeam brings kids from under-served neighborhoods together through structured sports,
+        coaching and opportunities — growing confidence, teamwork and brighter futures.
+      </p>
+
+      <div class="hero-ctas">
+        <a routerLink="/register" class="btn btn-cta">Get Started</a>
+        <!-- <a routerLink="/games-list" class="btn btn-outline">Explore Programs</a> -->
+      </div>
+
+      <div class="trust">
+        <div class="trust-item">
+          <strong>50+</strong>
+          <span>Weekly Sessions</span>
+        </div>
+        <div class="trust-item">
+          <strong>200+</strong>
+          <span>Kids Engaged</span>
+        </div>
+        <div class="trust-item">
+          <strong>30+</strong>
+          <span>Local Volunteers</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Image -->
+    <div class="hero-right">
+      <div class="phone-mockup">
+        <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=1200&q=80&auto=format&fit=crop"
+             alt="Children playing sports">
+        <div class="card-badge" ><a routerLink="/register" style="text-decoration: none; color: black;">Join a team →</a></div>
+      </div>
+
+      
+    </div>
+  </div>
+  
+</main>
+<!-- KEEP your existing HERO markup above, then add: -->
+
+<!-- CARDS SECTION (below hero) -->
+<section class="cards-section" aria-label="Explore DreamTeam">
+  <div class="cards-inner">
+    <article class="card card-cta" role="region" aria-labelledby="card-1-title">
+      <div class="card-icon" aria-hidden="true">🏆</div>
+      <h3 id="card-1-title">Programs</h3>
+      <p>Structured weekly trainings, skill coaching and match days for all ages.</p>
+      <a routerLink="/programs" class="card-link">View Programs →</a>
+    </article>
+
+    <article class="card card-cta" role="region" aria-labelledby="card-2-title">
+      <div class="card-icon" aria-hidden="true">🤝</div>
+      <h3 id="card-2-title">Volunteer</h3>
+      <p>Join local volunteers mentoring kids — flexible time commitments welcome.</p>
+      <a routerLink="/volunteer" class="card-link">Become a Volunteer →</a>
+    </article>
+
+    <article class="card card-cta" role="region" aria-labelledby="card-3-title">
+      <div class="card-icon" aria-hidden="true">💝</div>
+      <h3 id="card-3-title">Support</h3>
+      <p>Donate equipment, sponsor a session or help scale our impact locally.</p>
+      <a routerLink="/donate" class="card-link">Support DreamTeam →</a>
+    </article>
+  </div>
+</section>
+
+<!-- FOOTER / COPYRIGHT -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <a routerLink="/" class="footer-logo" aria-label="DreamTeam home">
+        <strong>DreamTeam</strong>
+      </a>
+      <p class="footer-tag">Community · Sport · Growth</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer links">
+      <a routerLink="/about">About</a>
+      <a routerLink="/programs">Programs</a>
+      <a routerLink="/volunteer">Volunteer</a>
+      <a routerLink="/contact">Contact</a>
+    </nav>
+
+    <div class="footer-right">
+      <div class="socials" aria-hidden="true">
+        <a href="#" title="Instagram">IG</a>
+        <a href="#" title="Facebook">FB</a>
+        <a href="#" title="Twitter">X</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Sports Image Strip -->
+  <div class="footer-gallery" aria-label="Sports highlights">
+    <figure class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf?w=600&auto=format&fit=crop&q=80" alt="Kids playing football">
+      <figcaption>Football for Team Spirit</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?w=600&auto=format&fit=crop&q=80" alt="Basketball training">
+      <figcaption>Basketball Skills</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1717659487323-7783a99bcf61?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Running kids">
+      <figcaption>Badminton Madness</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1631194758628-71ec7c35137e?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cricket practice">
+      <figcaption>Cricket Sessions</figcaption>
+    </figure>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="copyright">© <span id="current-year"></span> DreamTeam. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // auto year update
+  (function(){ const el=document.getElementById('current-year'); if(el) el.textContent=new Date().getFullYear();})();
+</script>
+
+

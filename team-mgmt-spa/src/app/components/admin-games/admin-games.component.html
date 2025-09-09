@@ -1,0 +1,78 @@
+<!-- font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<div class="players-card-wrapper" >
+  <div class="players-card" >
+    <!-- <h4 class="card-title">Manage Games</h4> -->
+
+    <!-- frosted glass inner box -->
+    <div class="glass-box" >
+      <!-- Form -->
+      <form class="row g-2 mb-3 align-items-end" [formGroup]="form" (ngSubmit)="save()" style="justify-content: center;">
+        <div class="col-md-4">
+          <label class="form-label visually-hidden">Game name</label>
+          <input class="form-control" formControlName="name" placeholder="Game name" />
+        </div>
+
+        <!-- <div class="col-md-4">
+          <label class="form-label visually-hidden">Coach</label>
+
+          
+          <div class="select-wrap">
+            <select formControlName="coachId" class="form-select">
+              <option value="">{{ '-- Select Coach --' }}</option>
+              <option *ngFor="let c of coaches" [value]="c.coachId">{{ c.name }}</option>
+            </select>
+            <span class="select-arrow">▾</span>
+          </div>
+        </div> -->
+
+        <div class="col-md-2 d-grid">
+          <button class="btn btn-gradient w-100" [disabled]="form.invalid || loading" type="submit">
+            {{ editing ? 'Update' : 'Create' }}
+          </button>
+        </div>
+
+        <div class="col-md-2 d-grid">
+          <button class="btn btn-outline w-100" type="button" (click)="cancel()">Cancel</button>
+        </div>
+      </form>
+
+      <div *ngIf="error" class="text-danger mb-2">{{ error }}</div>
+
+      <!-- Table -->
+      <div class="table-wrap">
+        <table class="players-table table-sm">
+          <thead>
+            <tr>
+              <!-- <th>Game Id</th> -->
+              <th>Game Name</th>
+              <!-- <th>Coach Id</th> -->
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let g of games">
+              <!-- <td data-label="#">{{ g.gameId }}</td> -->
+              <td data-label="Name">{{ g.name }}</td>
+              <!-- <td data-label="Coach" >{{ c.name || '-' }}</td> -->
+              <td data-label="Actions" class="text-end">
+                <button class="btn btn-sm btn-outline-secondary me-1" (click)="edit(g)">
+                  <!-- pencil svg -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z"/><path d="M20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0L14.13 4.59l3.75 3.75 2.83-2.3z"/></svg>
+                  <span class="btn-text">Edit</span>
+                </button>
+
+                <button class="btn btn-sm btn-danger" (click)="remove(g.gameId)">
+                  <!-- trash svg -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>
+                  <span class="btn-text">Delete</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div> <!-- /.table-wrap -->
+    </div> <!-- /.glass-box -->
+  </div> <!-- /.players-card -->
+</div> <!-- /.players-card-wrapper -->

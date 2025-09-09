@@ -1,0 +1,174 @@
+:host { font-family: 'Poppins', Inter, system-ui, Arial, sans-serif; }
+
+/* Outer wrapper (fits into your dashboard background) */
+.players-card-wrapper {
+  padding: 12px;
+}
+
+/* Outer card (slightly lighter gradient so inner glass pops) */
+.players-card {
+  /* background: linear-gradient(135deg, rgba(8,19,40,0.95), rgba(9,39,59,0.95)); */
+  background: linear-gradient(135deg, #0f2547 0%, #1e3c72 45%, #117e75 100%);
+  border-radius: 14px;
+  padding: 20px;
+  color: #eaf2ff;
+  box-shadow: 0 18px 50px rgba(2,6,23,0.45);
+  border: 1px solid rgba(255,255,255,0.02);
+}
+
+/* Title */
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f3fbff;
+  margin-bottom: 12px;
+}
+
+/* Frosted glass inner */
+.glass-box {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 16px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.28);
+  overflow: visible; /* help native select dropdown render */
+  margin-top: 70px;
+}
+
+/* Form inputs */
+.form-label { color: rgba(230,245,255,0.9); font-weight:600; font-size:0.85rem; }
+.form-control, .form-select {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #eaf2ff;
+  padding: 10px 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(2,6,20,0.35);
+  transition: box-shadow .15s, border-color .15s;
+}
+.form-control::placeholder { color: rgba(230,245,255,0.6); }
+
+/* improved focus */
+.form-control:focus, .form-select:focus {
+  outline: none;
+  border-color: rgba(0,198,255,0.9);
+  box-shadow: 0 8px 20px rgba(0,198,255,0.06);
+}
+
+/* select wrapper to get custom arrow without breaking native popup */
+.select-wrap {
+  position: relative;
+  display: inline-block;
+}
+.select-wrap .form-select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 36px;
+  width:100%;
+  min-width: 160px;
+  max-width: 320px;
+  box-sizing: border-box;
+  z-index: 2;
+  position: relative;
+}
+.select-wrap .select-arrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: rgba(230,245,255,0.9);
+  font-weight: 700;
+  z-index: 1;
+}
+
+/* Buttons */
+.btn-gradient {
+  background: linear-gradient(90deg,#ffb86b,#ff7a59);
+  border: none;
+  color: #08203a;
+  border-radius: 10px;
+  font-weight: 700;
+  padding: 8px 12px;
+  box-shadow: 0 10px 28px rgba(255,122,89,0.12);
+}
+.btn-outline {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #eaf2ff;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+/* small action buttons inside table */
+.btn-outline-secondary {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #eaf2ff;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+/* Table */
+.table-wrap { margin-top: 6px; }
+.players-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+.players-table thead th {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: rgba(225,235,255,0.95);
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+}
+.players-table tbody td {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 10px;
+  color: #eaf2ff;
+  padding: 10px 12px;
+  vertical-align: middle;
+}
+
+/* icon + text alignment */
+.btn-sm svg { margin-right: 6px; vertical-align: middle; }
+.btn-text { vertical-align: middle; }
+
+/* row hover lift */
+.players-table tbody tr:hover td {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(2,10,20,0.5);
+  transition: transform .18s, box-shadow .18s;
+}
+
+/* Danger text */
+.text-danger { color: #ff6b6b !important; }
+
+/* Responsive: collapse table to stacked cards on narrow screens */
+@media (max-width: 900px) {
+  .players-card { padding: 14px; }
+  .form-control, .form-select { min-width: 100%; }
+  .col-md-4, .col-md-2 { flex: 0 0 100%; max-width: 100%; }
+  .players-table thead { display:none; }
+  .players-table tbody td { display: block; width:100%; }
+  .players-table tbody tr { display:block; margin-bottom: 12px; }
+  .players-table tbody td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    display:inline-block;
+    width: 110px;
+    color: rgba(210,225,245,0.8);
+  }
+}
+
+/* Small extra safety for native-select rendering when using backdrop-filter */
+.players-card, .glass-box, .players-card-wrapper {
+  overflow: visible !important;
+  transform: none !important;
+  will-change: auto !important;
+}

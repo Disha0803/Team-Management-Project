@@ -1,0 +1,129 @@
+/* page base */
+:host {
+  display: block;
+  font-family: 'Poppins', Inter, system-ui, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* full-screen gradient background to match home hero */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f2547 0%, #1e3c72 45%, #117e75 100%);
+  padding: 24px;
+  border-radius: 28px;
+  
+}
+
+/* container holds side artwork and the form card; centers and matches hero width */
+.login-container {
+  width: 100%;
+  max-width: 960px; /* same max-width as hero/navbar to align */
+  display: flex;
+  gap: 36px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* decorative left column (hidden on small screens) */
+.login-side {
+  flex: 1 1 45%;
+  color: rgba(255,255,255,0.95);
+  padding: 28px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-side .side-content {
+  max-width: 420px;
+}
+.login-side h2 {
+  margin: 0 0 8px;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+.login-side p { margin: 0; color: rgba(255,255,255,0.9); }
+
+/* the glass card (keeps your inline classes like card, p-4) */
+.card-glass {
+  flex: 0 0 420px;
+  width: 100%;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  box-shadow: 0 20px 40px rgba(2,6,23,0.45);
+  position: relative;
+  margin-top: 60px;
+  
+}
+
+/* brand row on top of the card */
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: linear-gradient(135deg,#ffd27d,#ff9a6c);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-weight:700;
+}
+.brand-text .brand-main { font-weight:700; color: #fff; }
+.brand-accent { color: #12b7a8; margin-left: 4px; }
+
+/* form controls — increase contrast for glass */
+.card-glass .form-control {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.card-glass .form-label { color: rgba(255,255,255,0.92); font-weight:600; }
+
+/* primary CTA uses same gradient as home */
+.btn-cta {
+  background: linear-gradient(90deg,#ffb86b,#ff7a59);
+  color: #08203a;
+  font-weight: 700;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 999px;
+  box-shadow: 0 12px 30px rgba(255,122,89,0.18);
+}
+.btn-cta[disabled] { opacity: 0.6; transform: none; }
+
+/* outline link style */
+.card-glass a { color: #dfffe6; text-decoration: underline; }
+.card-glass .small { color: rgba(255,255,255,0.8); }
+
+/* error message */
+.text-danger { color: #ffb4b4; }
+
+/* footer small text */
+.login-footer a { color: rgba(255,255,255,0.9); text-decoration: underline; }
+
+/* responsive: hide decorative side on small screens and center the card */
+@media (max-width: 992px) {
+  .login-container { gap: 18px; padding: 0 10px; }
+  .login-side { display: none; }
+  .card-glass { padding: 20px; border-radius: 12px; }
+}
+
+/* small screens tweaks */
+@media (max-width: 576px) {
+  .card-glass { padding: 18px; width: 100%; max-width: 420px; }
+  .logo-mark { width: 34px; height: 34px; }
+  .btn-cta { padding: 10px; }
+}
